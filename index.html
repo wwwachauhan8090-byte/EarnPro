@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b48"><title>EarnPro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#142b48;--blue:#1769d2;--bg:#f2f5fa;--ink:#172235;--muted:#68778c;--line:#e2e8f0;--green:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial,sans-serif}
+header{background:linear-gradient(135deg,#142b48,#1b4f83);color:#fff;padding:23px 18px 20px;border-radius:0 0 23px 23px}
+.head{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:27px;margin:0}header p{margin:4px 0;color:#d8e6f8;font-size:12px;letter-spacing:1px}
+main{max-width:900px;margin:auto;padding:15px}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}.nav button,.small{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:10px 12px;font-weight:650}
+.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 15px #142b4808}
+h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{border:1px solid var(--line);border-radius:13px;padding:13px}.service .emoji{font-size:24px}.service b{display:block;margin:5px 0}.price{color:var(--green);font-weight:750}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6e3;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:75px}.primary{border:0;background:var(--blue);color:white;border-radius:10px;padding:12px 15px;font-weight:750;width:100%;margin-top:13px}
+.secondary{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px}
+.hidden{display:none!important}.notice{background:#fff8e7;border:1px solid #efdfb6;padding:12px;border-radius:11px;font-size:13px;line-height:1.5}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f4f7fc;border-radius:12px;padding:12px}.stat strong{font-size:20px;display:block}
+.order{border-top:1px solid var(--line);padding:12px 0}.order:first-child{border:0}.pill{display:inline-block;background:#eaf2ff;color:#1555a5;border-radius:20px;padding:4px 9px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.nav button{flex:1}.statrow{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="head"><div><h1>EarnPro</h1><p>WORK • EARN • GROW</p></div><span>💼</span></div></header>
+<main>
+<div class="nav" id="nav">
+<button class="active" data-tab="home">Home</button><button data-tab="order">Order</button><button data-tab="orders">My Orders</button><button data-tab="admin">Admin</button>
+</div>
+<section id="home">
+<div class="card"><h2>Welcome to EarnPro 👋</h2><p class="muted">Digital services ke liye order bhejein.</p>
+<div class="grid">
+<div class="service"><span class="emoji">🖼️</span><b>YouTube Thumbnail</b><span class="price">₹49 se</span></div>
+<div class="service"><span class="emoji">🎬</span><b>Video Editing</b><span class="price">₹99 se</span></div>
+<div class="service"><span class="emoji">🎨</span><b>Poster Design</b><span class="price">₹49 se</span></div>
+<div class="service"><span class="emoji">📱</span><b>Social Media Design</b><span class="price">₹49 se</span></div>
+</div><button class="primary" onclick="show('order')">Order Service</button></div>
+<div class="notice"><b>Demo notice:</b> Order submit karne se abhi isi browser mein record save hota hai. Yeh app guaranteed income, online payment ya automatic payout nahi deta.</div>
+</section>
+<section id="order" class="hidden"><div class="card"><h2>Place an Order</h2>
+<form id="orderForm">
+<label>Name</label><input id="customerName" required maxlength="60" placeholder="Apna naam">
+<label>Mobile number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile">
+<label>Service</label><select id="service"><option>YouTube Thumbnail</option><option>Video Editing</option><option>Poster Design</option><option>Social Media Design</option></select>
+<label>Work details</label><textarea id="details" required maxlength="1000" placeholder="Apne kaam ki details likhein"></textarea>
+<button class="primary">Submit Order</button></form></div></section>
+<section id="orders" class="hidden"><div class="card"><h2>My Orders</h2><p class="muted">Is browser mein save kiye gaye orders.</p><div id="myOrders">Abhi koi order nahi.</div></div></section>
+<section id="admin" class="hidden"><div class="card"><h2>Admin Dashboard (Local Demo)</h2>
+<div class="statrow"><div class="stat"><strong id="count">0</strong><span class="muted">Orders</span></div><div class="stat"><strong id="pending">0</strong><span class="muted">Pending</span></div><div class="stat"><strong>₹0</strong><span class="muted">Paid amount</span></div></div>
+<div id="adminOrders" style="margin-top:12px">Abhi koi order nahi.</div><button class="secondary" id="export">Export CSV</button></div>
+<div class="notice">Admin page abhi password-protected nahi hai. Is demo ko public customers ko dene se pehle secure admin login aur server-side access rules zaroori hain.</div></section>
+</main><footer>EarnPro • Prototype v1</footer>
+<script>
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[data-tab]')];
+function show(t){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['home','order','orders','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==t));if(t==='orders')render('myOrders',false);if(t==='admin')render('adminOrders',true)}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function get(){try{return JSON.parse(localStorage.getItem('earnpro_orders')||'[]')}catch{return []}}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('orderForm').onsubmit=e=>{e.preventDefault();let a=get();a.unshift({id:'EP'+Date.now().toString().slice(-8),name:$('customerName').value.trim(),phone:$('phone').value.trim(),service:$('service').value,details:$('details').value.trim(),status:'New',date:new Date().toLocaleString('en-IN')});localStorage.setItem('earnpro_orders',JSON.stringify(a));e.target.reset();alert('Order is browser mein save ho gaya. Yeh abhi local demo hai.');show('orders')};
+function render(target,admin){let a=get();$('count').textContent=a.length;$('pending').textContent=a.filter(x=>x.status!=='Completed').length;$(target).innerHTML=a.length?a.map(o=>`<div class="order"><b>${safe(o.service)}</b> <span class="pill">${safe(o.status)}</span><p class="muted">${safe(o.name)} • ${safe(o.phone)} • ${safe(o.date)}</p><p>${safe(o.details)}</p><small>Order ID: ${safe(o.id)}</small>${admin?`<p><label>Update status</label><select onchange="updateStatus('${safe(o.id)}',this.value)"><option ${o.status==='New'?'selected':''}>New</option><option ${o.status==='In Progress'?'selected':''}>In Progress</option><option ${o.status==='Completed'?'selected':''}>Completed</option></select></p>`:''}</div>`).join(''):'Abhi koi order nahi.'}
+window.updateStatus=(id,status)=>{let a=get();a=a.map(o=>o.id===id?{...o,status}:o);localStorage.setItem('earnpro_orders',JSON.stringify(a));render('adminOrders',true)};
+$('export').onclick=()=>{let a=get(),rows=[['ID','Name','Phone','Service','Details','Status','Date'],...a.map(o=>[o.id,o.name,o.phone,o.service,o.details,o.status,o.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));let x=document.createElement('a');x.href=u;x.download='earnpro-orders.csv';x.click();URL.revokeObjectURL(u)};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
