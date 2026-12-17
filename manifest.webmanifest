@@ -1,0 +1,9 @@
+{
+  "name": "EarnPro",
+  "short_name": "EarnPro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5fa",
+  "theme_color": "#142b48",
+  "description": "EarnPro digital services order prototype"
+}
